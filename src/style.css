@@ -1,0 +1,260 @@
+
+        /* --- Anthropic 风格设计系统 --- */
+        :root {
+            /* 核心色板 */
+            --bg-color: #f9f8f6;       /* 暖米色背景，模仿纸张 */
+            --card-bg: #ffffff;
+            --text-primary: #1a1a1a;   /* 深炭黑，非纯黑 */
+            --text-secondary: #6e6d6a; /* 暖灰色 */
+            
+            /* 品牌强调色 (陶土/焦橙色) */
+            --accent-color: #da7756;   
+            --accent-hover: #c56545;
+            
+            /* 边框与阴影 */
+            --border-color: #e6e4e0;
+            --shadow-subtle: 0 2px 8px rgba(0, 0, 0, 0.04);
+            
+            /* 字体栈 */
+            --font-serif: 'Newsreader', serif;
+            --font-sans: 'Inter', sans-serif;
+            
+            --radius: 8px; /* 更小的圆角，显得更严谨 */
+        }
+
+        /* --- 全局重置 --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            outline: none;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; /* 略微靠上，不完全垂直居中 */
+            min-height: 100vh;
+            padding-top: 80px;
+        }
+
+        /* --- 主容器 --- */
+        .app-container {
+            width: 100%;
+            max-width: 520px;
+            padding: 2rem;
+            /* Anthropic 风格通常去掉了卡片的重阴影，更像打印在纸上 */
+            background: transparent; 
+        }
+
+        /* --- 标题区域 --- */
+        header {
+            margin-bottom: 2.5rem;
+            text-align: left; /* 左对齐，更有阅读感 */
+        }
+
+        h1 {
+            font-family: var(--font-serif); /* 衬线体标题 */
+            font-size: 2.2rem;
+            font-weight: 500; /* 不用太粗 */
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+        
+        h1 i {
+            font-style: italic;
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+
+        p.subtitle {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* --- 输入区域 --- */
+        .input-wrapper {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 8px;
+            display: flex;
+            box-shadow: var(--shadow-subtle);
+            margin-bottom: 2rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .input-wrapper:focus-within {
+            border-color: var(--accent-color);
+            box-shadow: 0 4px 12px rgba(218, 119, 86, 0.1);
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 10px 15px;
+            border: none;
+            font-size: 1rem;
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+        }
+        
+        input[type="text"]::placeholder {
+            color: #b0b0b0;
+        }
+
+        button.add-btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px; /* 略微圆角 */
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+            font-family: var(--font-sans);
+        }
+
+        button.add-btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        /* --- 列表区域 --- */
+        ul {
+            list-style: none;
+        }
+
+        li {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            margin-bottom: 10px;
+            border-radius: var(--radius);
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        li:hover {
+            border-color: #d1cfcc;
+            transform: translateY(-1px);
+        }
+
+        .task-group {
+            display: flex;
+            align-items: center;
+            flex: 1;
+        }
+
+        /* 复选框设计 */
+        .checkbox {
+            width: 18px;
+            height: 18px;
+            border: 1.5px solid #d1cfcc;
+            border-radius: 4px; /* 方形圆角 */
+            margin-right: 16px;
+            position: relative;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        li.completed .checkbox {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+
+        li.completed .checkbox::after {
+            content: '';
+            width: 5px;
+            height: 9px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+            margin-bottom: 2px;
+        }
+
+        li span {
+            font-size: 1rem;
+            color: var(--text-primary);
+            transition: color 0.2s;
+        }
+
+        li.completed span {
+            color: var(--text-secondary);
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+
+        .delete-btn {
+            background: transparent;
+            border: none;
+            color: var(--border-color);
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 0 5px;
+            margin-left: 10px;
+            transition: color 0.2s;
+        }
+
+        li:hover .delete-btn {
+            color: #d64545;
+        }
+
+        /* --- 底部状态栏 --- */
+        .controls {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-family: var(--font-sans);
+            padding: 0 5px;
+        }
+
+        .filters {
+            background: #eef0f2;
+            padding: 4px;
+            border-radius: 6px;
+            display: flex;
+            gap: 2px;
+        }
+
+        .filters span {
+            padding: 4px 12px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .filters span.active {
+            background: white;
+            color: var(--text-primary);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+        
+        .filters span:hover:not(.active) {
+            color: var(--text-primary);
+        }
+
+        .clear-btn {
+            color: var(--text-secondary);
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+        
+        .clear-btn:hover {
+            color: var(--text-primary);
+            text-decoration: underline;
+        }

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TS To-Do</title>
+    <link rel="stylesheet" href="/src/style.css"> 
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>My Tasks</h1>
+            <p class="subtitle">TypeScript Edition</p>
+        </header>
+
+        <div class="input-wrapper">
+            <input type="text" id="todo-input" placeholder="What needs to be done?">
+            <button id="add-btn" class="add-btn">Add</button>
+        </div>
+
+        <ul id="todo-list"></ul>
+
+        <div class="controls">
+            <span id="items-left">0 items</span>
+            <div class="filters">
+                <span id="filter-all" class="active">All</span>
+                <span id="filter-active">Active</span>
+                <span id="filter-completed">Done</span>
+            </div>
+            <button id="clear-btn" class="clear-btn">Clear completed</button>
+        </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
